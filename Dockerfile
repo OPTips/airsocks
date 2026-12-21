@@ -1,4 +1,4 @@
-FROM python:3.11-slim AS builder
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS builder
 
 RUN apt-get update && apt-get install -y \
     gcc \
@@ -16,7 +16,7 @@ RUN git clone https://github.com/rofl0r/microsocks.git /tmp/microsocks \
     && make \
     && strip /tmp/microsocks/microsocks
 
-FROM python:3.11-slim
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 
 RUN apt-get update && apt-get install -y \
     wireguard-tools \
