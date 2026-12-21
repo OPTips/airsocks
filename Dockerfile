@@ -6,8 +6,13 @@ RUN apt-get update && apt-get install -y \
     git \
     && rm -rf /var/lib/apt/lists/*
 
+# Pinned to a commit of master for reproducible builds; bumped by Renovate.
+# renovate: datasource=git-refs depName=https://github.com/rofl0r/microsocks branch=master
+ARG MICROSOCKS_COMMIT=c43465543bb79628e9b401c225d2641518729283
+
 RUN git clone https://github.com/rofl0r/microsocks.git /tmp/microsocks \
     && cd /tmp/microsocks \
+    && git checkout "${MICROSOCKS_COMMIT}" \
     && make \
     && strip /tmp/microsocks/microsocks
 
