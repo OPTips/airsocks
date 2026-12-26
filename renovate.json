@@ -2,6 +2,11 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Europe/Paris",
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["dependencies", "security"]
+  },
   "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": true,
@@ -20,6 +25,11 @@
       "description": "Pin the base image digest so upstream security rebuilds of python:*-slim trigger a PR (and thus a rebuild of our image)",
       "matchManagers": ["dockerfile"],
       "pinDigests": true
+    },
+    {
+      "description": "git-refs (microsocks commit) gives no release date: without this, minimumReleaseAge would hold its updates forever",
+      "matchDatasources": ["git-refs"],
+      "minimumReleaseAge": null
     },
     {
       "description": "Our own image in compose.yml is built by this repo: don't track it",
